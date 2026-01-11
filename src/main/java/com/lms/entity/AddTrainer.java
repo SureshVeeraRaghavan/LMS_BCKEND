@@ -1,0 +1,41 @@
+package com.lms.entity;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import jakarta.validation.constraints.NotBlank;
+
+import lombok.Data;
+
+@Document(collection = "Add_tariner")
+@Data
+public class AddTrainer {
+	private String adminid;
+	@Indexed(unique = true)
+     @NotBlank(message = "Trainer ID cannot be blank")
+	private String trainerid;
+	private String trainername;
+	private String personalemailid;
+	private String contactnumber;
+	private String dateofbirth;
+	private String address;
+	private String state;
+	private String  city;
+	private String loginemail;
+	private String temporaraypassword;
+	private String areoferperience;
+	private String yearofexperience;
+	private String qualification;
+	private String languageknown;
+	private String attachresume;
+	private String assignedcourse;
+	private String assignedcourseid;
+	private String courselevel;
+	private String trainerstatus;
+	private String abouttrainer;
+	 private List<Map<String, Object>> metadata;
+
+}
