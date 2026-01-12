@@ -3,8 +3,7 @@ package com.lms.dto;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Field;
+
 import org.springframework.stereotype.Component;
 
 import lombok.Data;
@@ -15,7 +14,9 @@ public class AddCourseDto {
 	
 	
     private String trainerId;
+
 	private String courseid;
+
     private String coursename;
     private String coursecategory;
     private String courselevel;

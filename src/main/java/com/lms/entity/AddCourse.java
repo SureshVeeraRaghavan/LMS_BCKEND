@@ -15,23 +15,25 @@ public class AddCourse {
     private String id;
 	@Field("course_id")
 	private String courseid;
-	
 	@Field("rating")
 	private int rating;
-	public int getRating() {
-		return rating;
-	}
-
-	public void setRating(int rating) {
-		this.rating = rating;
-	}
-
 	public String getCourseid() {
 		return courseid;
 	}
-
 	public void setCourseid(String courseid) {
 		this.courseid = courseid;
+	}
+	public int getRating() {
+		return rating;
+	}
+	public void setRating(int rating) {
+		this.rating = rating;
+	}
+	public List<Object> getModules() {
+		return modules;
+	}
+	public void setModules(List<Object> modules) {
+		this.modules = modules;
 	}
 
 	@Field("trainer_id")
@@ -41,41 +43,13 @@ public class AddCourse {
 	@Field("course_desc")
     private String coursedesc;
 
-	public AddCourse() {
-		super();
-	}
-
-	public List<Object> getModules() {
-		return modules;
-	}
-	public void setModules(List<Object> modules) {
-		this.modules = modules;
-	}
+	
 
 	@Field("course_category")
     private String coursecategory;
 	@Field("course_duration")
     private String courseduration;
-	public AddCourse(String id, String trainerId, String coursename, String coursedesc, String coursecategory,
-			String courseduration, String trainingmode, String courselevel, String language,
-			String certificateavalibility, String noofmodule, List<Object> modules,
-			List<Map<String, Object>> metadata) {
-		super();
-		this.id = id;
-		this.trainerId = trainerId;
-		this.coursename = coursename;
-		this.coursedesc = coursedesc;
-		this.coursecategory = coursecategory;
-		this.courseduration = courseduration;
-		this.trainingmode = trainingmode;
-		this.courselevel = courselevel;
-		this.language = language;
-		this.certificateavalibility = certificateavalibility;
-		this.noofmodule = noofmodule;
-		this.modules = modules;
-		this.metadata = metadata;
-	}
-
+	
 	@Field("training_mode")
     private String trainingmode;
 	public String getId() {
@@ -153,7 +127,7 @@ public class AddCourse {
     private String certificateavalibility;
 	@Field("no_ofmodule")
     private String noofmodule;
-	
+
 	@Field("Modules")
     private List<Object> modules;
 	@Field("meta_data")

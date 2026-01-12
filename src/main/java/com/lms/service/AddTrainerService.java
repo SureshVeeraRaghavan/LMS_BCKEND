@@ -1,5 +1,6 @@
 package com.lms.service;
 
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -8,6 +9,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import javax.imageio.ImageIO;
+
 import org.springframework.data.mongodb.core.MongoOperations;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDDocumentInformation;
@@ -21,11 +25,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.drew.imaging.ImageMetadataReader;
+import com.drew.metadata.Directory;
+import com.drew.metadata.Metadata;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lms.config.ResponseStructure;
 import com.lms.dao.AddTrainerDao;
 import com.lms.dto.AddTrainerDto;
 import com.lms.entity.AddTrainer;
+import com.lms.entity.Courses;
 import com.lms.exceptions.CourseIdnotFoundException;
 import com.lms.exceptions.FieldcannotbeEmpty;
 import com.lms.exceptions.IdAlreadyExistsException;
@@ -134,6 +142,8 @@ public class AddTrainerService {
 	            if ("application/pdf".equals(mime)) {
 	                map.putAll(extractPdfMetadata(savedFile));
 	            }
+	            else if (mime.startsWith("image")) {
+					map.putAll(extractImageMetadata(savedFile));}
 
 	            metadataList.add(map);
 	        }
@@ -147,7 +157,25 @@ public class AddTrainerService {
 	    }
 	}
 
-	
+	private Map<String, Object> extractImageMetadata(File file) throws Exception {
+
+		Map<String, Object> map = new HashMap<>();
+
+		Metadata metadata = ImageMetadataReader.readMetadata(file);
+
+		for (Directory dir : metadata.getDirectories()) {
+			for (com.drew.metadata.Tag tag : dir.getTags()) {
+				map.put(tag.getTagName(), tag.getDescription());
+			}
+		}
+		BufferedImage img = ImageIO.read(file);
+		if (img != null) {
+			map.put("width", img.getWidth());
+			map.put("height", img.getHeight());
+		}
+
+		return map;
+	}
 	public ResponseEntity<ResponseStructure<AddTrainerDto>> savetrainer(AddTrainer trainer,MultipartFile[] files) {
 		
 		File folder = new File("uploads");
@@ -214,6 +242,7 @@ public class AddTrainerService {
 	         dto.setLoginemail(trainer.getLoginemail());
 	         dto.setPersonalemailid(trainer.getPersonalemailid());
 	         dto.setMetadata(trainer.getMetadata());
+	         dto.setStatus(trainer.getStatus());
 	         ResponseStructure<AddTrainerDto>responseStructure= new ResponseStructure<>();
 			responseStructure.setMessage("trainer created successfully");
 			responseStructure.setStatus(HttpStatus.CREATED.value());
@@ -284,6 +313,7 @@ public class AddTrainerService {
 				trainerdto.setPersonalemailid(t.getPersonalemailid());
 				trainerdto.setQualification(t.getQualification());
 				trainerdto.setLanguageknown(t.getLanguageknown());
+				trainerdto.setStatus(t.getStatus());
 				
 				addtrainerdto.add(trainerdto);
 
@@ -300,4 +330,26 @@ public class AddTrainerService {
 
 	}
 
+	
+	
+	public ResponseEntity<ResponseStructure<List<AddTrainer>>> deactivethetrainer(String trainerid) {
+
+		
+		  Query query = new Query(Criteria.where("trainerid").is(trainerid));
+		    Update update = new Update().set("Status", "D");
+		    var result = mongoOperations.updateFirst(query, update, AddTrainer.class);
+		  if (result.getMatchedCount() == 0) {
+
+			ResponseStructure<List<AddTrainer>> structure = new ResponseStructure<>();
+			structure.setMessage("trainer not found");
+			structure.setStatus(HttpStatus.NOT_FOUND.value());
+//         structure.setData(dtoList);
+			return new ResponseEntity<ResponseStructure<List<AddTrainer>>>(structure,HttpStatus.OK);
+		}
+		ResponseStructure<List<AddTrainer>> structure = new ResponseStructure<>();
+		structure.setData(new ArrayList<>());
+		structure.setMessage("Trainer deactivated successfully");
+		structure.setStatus(HttpStatus.OK.value());
+		return new ResponseEntity<ResponseStructure<List<AddTrainer>>>(structure, HttpStatus.OK);
+	}
 }

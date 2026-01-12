@@ -11,9 +11,11 @@ public class Certificate {
 	public String getUserid() {
 		return userid;
 	}
+
 	public Certificate() {
 		super();
 	}
+
 	public void setUserid(String userid) {
 		this.userid = userid;
 	}

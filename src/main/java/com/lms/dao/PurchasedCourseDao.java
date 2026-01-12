@@ -19,7 +19,6 @@ public class PurchasedCourseDao {
 	
 	@Autowired
 	PurchasedCourseRepository purchasedrepo;
-	
 	public List<AddCourse> findbycourseid(String courseid)
 	{
 		return courserepo.findByCourseId(courseid);
@@ -31,6 +30,12 @@ public class PurchasedCourseDao {
 		courses.setStatus("p");
 		return purchasedrepo.save(courses);
 
+	}
+	
+	public UserPurchasedCourse updateCourseStatus( String courseid,String userid)
+	{
+		return null;
+		
 	}
 
 }

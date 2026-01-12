@@ -15,7 +15,7 @@ import lombok.Data;
 public class AddTrainer {
 	private String adminid;
 	@Indexed(unique = true)
-     @NotBlank(message = "Trainer ID cannot be blank")
+    @NotBlank(message = "Trainer ID cannot be blank")
 	private String trainerid;
 	private String trainername;
 	private String personalemailid;
@@ -37,5 +37,7 @@ public class AddTrainer {
 	private String trainerstatus;
 	private String abouttrainer;
 	 private List<Map<String, Object>> metadata;
+	 private Role role;
+	 private String Status;
 
 }

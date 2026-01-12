@@ -11,10 +11,12 @@ import java.util.List;
 import java.util.Map;
 import javax.imageio.ImageIO;
 import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -27,13 +29,13 @@ import com.lms.dao.AddCourseDao;
 import com.lms.dto.AddCourseDto;
 import com.lms.entity.AddCourse;
 
+
 import com.lms.exceptions.CourseIdnotFoundException;
 import com.lms.exceptions.FieldcannotbeEmpty;
 import com.lms.exceptions.IdAlreadyExistsException;
 import com.lms.repository.AddCourseRepository;
 import com.mongodb.BasicDBObject;
 import com.mongodb.client.result.UpdateResult;
-
 import lombok.extern.slf4j.Slf4j;
 
 @Service
@@ -45,11 +47,13 @@ public class AddCourseService {
 	@Autowired
 	AddCourseDto addcoursedto;
 
+
 	@Autowired
 	AddCourseRepository courserepository;
 	
 	  @Autowired
 	   private MongoOperations mongoOperations;
+
 
 	public ResponseEntity<?> uploadAndGetMetadata(MultipartFile[] files) {
 
@@ -141,12 +145,14 @@ public class AddCourseService {
 
 			course.setMetadata(metadataList);
 		}
+
 		boolean idexists=courserepository.existsBycourseid(course.getCourseid());
 		if(idexists)
 		{
 			throw new IdAlreadyExistsException("id already exists");
 		}
 		else {
+
 		course = coursedao.addnewcourse(course);
 		addcoursedto.setCertificateavalibility(course.getCertificateavalibility());
 		addcoursedto.setCourseid(course.getCourseid());
@@ -161,8 +167,13 @@ public class AddCourseService {
 		structure.setMessage("course detail created successfully");
 		structure.setData(addcoursedto);
 		structure.setStatus(HttpStatus.CREATED.value());
+
 		return new ResponseEntity<>(structure, HttpStatus.CREATED);
 		}
+
+
+		
+
 	}
 
 	public ResponseEntity<ResponseStructure<List<AddCourse>>> findallthecourses() {
@@ -183,6 +194,7 @@ public class AddCourseService {
 				coudto.setNoofmodule(c.getNoofmodule());
 				coudto.setRating(c.getRating());
 				coursedto.add(coudto);
+
 			}
 
 			ResponseStructure<List<AddCourse>> structure = new ResponseStructure<>();
@@ -195,6 +207,7 @@ public class AddCourseService {
 		}
 
 	}
+
 	
 	
 	public ResponseEntity<ResponseStructure<String>> deleteModule(String courseId, String moduleId) {
@@ -232,5 +245,6 @@ public class AddCourseService {
 
         return new ResponseEntity<>(responseStructure, HttpStatus.OK);
 	}
+
 
 }

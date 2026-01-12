@@ -11,12 +11,15 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.lms.config.ResponseStructure;
 import com.lms.dao.UserDao;
+import com.lms.dto.UserDto;
 import com.lms.dto.UsersDto;
 import com.lms.dto.LoginResponseDto;
+import com.lms.dto.TrainerLoginResponseDto;
+import com.lms.entity.AddTrainer;
 import com.lms.entity.User;
 
 import com.lms.exceptions.UserAlreadyExistsException;
-
+import com.lms.repository.AddTrainerRepository;
 import com.lms.exceptions.InvalidLoginException;
 import com.lms.utils.jwtutil;
 
@@ -32,13 +35,19 @@ public class UserService {
 
 	@Autowired
 	UserDao userdao;
-	
+
+	@Autowired
+	UserDto userdto;
+
 	@Autowired
 	UsersDto usersdto;
 	@Autowired
 	private jwtutil jwt;
 	@Autowired
 	private PasswordEncoder passwordEncoder;
+	
+	@Autowired
+	AddTrainerRepository trainerrepo;
 
 	public ResponseEntity<ResponseStructure<User>> saveuser(User user) {
 		User useremail = userdao.finduserbyemail(user.getEmail());
@@ -128,10 +137,31 @@ public class UserService {
 		}
 	}
 
-	public ResponseEntity<ResponseStructure<User>> loginuser(String email, String password) {
+	public ResponseEntity<ResponseStructure<?>> loginuser(String email, String password) {
+		  
+		AddTrainer trainer=trainerrepo.findBypersonalemailid(email);
+		System.err.println(trainer +"trainer");
+		if(trainer!=null)
+		{
+			String token = jwt.generetatoken(email);
+			TrainerLoginResponseDto response=new TrainerLoginResponseDto ();
+			response.setToken(token);
+		    response.setEmail(trainer.getPersonalemailid());
+		    response.setFirstname(trainer.getTrainername());
+		    response.setUserid(trainer.getTrainerid());
+		    response.setRole(trainer.getRole());
+			
+			
+//			  You can get this from user entity if you have role field
+			ResponseStructure<?> responseStructure = new ResponseStructure<User>();
+			responseStructure.setMessage("user successfully logined");
+			responseStructure.setStatus(HttpStatus.OK.value());
+			responseStructure.setData(response);
+			return new ResponseEntity<ResponseStructure<?>>(responseStructure, HttpStatus.OK);	
+		}
 		User user = userdao.finduserbyemail(email);
 		if (user == null) {
-			ResponseStructure<User> structure = new ResponseStructure<User>();
+			ResponseStructure<?> structure = new ResponseStructure<User>();
 			structure.setMessage("user not found");
 			structure.setStatus(HttpStatus.UNAUTHORIZED.value());
 			return new ResponseEntity<>(structure, HttpStatus.UNAUTHORIZED);
@@ -144,23 +174,23 @@ public class UserService {
 			structure.setData(null);
 			return new ResponseEntity<>(structure, HttpStatus.UNAUTHORIZED);
 		}
-		if (email != null) {
+		if (email != null&&trainer==null) {
 			String token = jwt.generetatoken(email);
 			System.out.println(user.getId());
 //			 Create login response DTO with all user details
-			LoginResponseDto loginResponse = new LoginResponseDto();
+				LoginResponseDto loginResponse = new LoginResponseDto();
 			loginResponse.setToken(token);
 			loginResponse.setRole(user.getRole());
 			loginResponse.setEmail(user.getEmail());
 			loginResponse.setCompanyid(user.getCompanyId());
-			loginResponse.setUserid(user.getUserid());
+              loginResponse.setUserid(user.getUserid());
 			loginResponse.setFirstname(user.getFirstname());
 //			  You can get this from user entity if you have role field
 			ResponseStructure<User> responseStructure = new ResponseStructure<User>();
 			responseStructure.setMessage("user successfully logined");
 			responseStructure.setStatus(HttpStatus.OK.value());
 			responseStructure.setData(loginResponse);
-			return new ResponseEntity<ResponseStructure<User>>(responseStructure, HttpStatus.OK);
+			return new ResponseEntity<ResponseStructure<?>>(responseStructure, HttpStatus.OK);
 		} else {
 			throw new InvalidLoginException("Invalid username or password");
 		}

@@ -36,6 +36,7 @@ public class GlobalExceptionHandler {
 		response.setData(null);
 		return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
 	}
+
 	
 	@ExceptionHandler(IdNotFoundException.class)
 	public ResponseEntity<ResponseStructure<String>> handleUserNotFound(IdNotFoundException ex) {
@@ -45,6 +46,7 @@ public class GlobalExceptionHandler {
 		response.setData(null);
 		return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
 	}
+
 
 	@ExceptionHandler(FieldcannotbeEmpty.class)
 	public ResponseEntity<ResponseStructure<String>> handleFieldEmpty(FieldcannotbeEmpty ex) {
@@ -63,6 +65,7 @@ public class GlobalExceptionHandler {
 		response.setData(null);
 		return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
+
 	@ExceptionHandler(IdAlreadyExistsException.class)
 	public ResponseEntity<ResponseStructure<String>> handleIdNotFound(Exception ex) {
 		ResponseStructure<String> response = new ResponseStructure<>();
@@ -71,4 +74,5 @@ public class GlobalExceptionHandler {
 		response.setData(null);
 		return new ResponseEntity<>(response, HttpStatus.CONFLICT);
 	}
+
 }

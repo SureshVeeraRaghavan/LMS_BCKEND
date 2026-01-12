@@ -26,8 +26,11 @@ public class UserDao {
 	public User saveuser(User user) {
 		  String encryptedPassword = passwordEncoder.encode(user.getPassword());
 		  user.setPassword(encryptedPassword);
+
 			user.setUserid(System.currentTimeMillis());
-		  return users.save(user);
+
+		return users.save(user);
+
 	}
 
 	// find the user by name

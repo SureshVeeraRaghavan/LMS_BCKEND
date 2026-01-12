@@ -13,10 +13,12 @@ import com.lms.entity.User;
 import com.lms.repository.UserRepository;
 import com.lms.service.UserService;
 
+
 import lombok.extern.slf4j.Slf4j;
 @RestController
 @RequestMapping("/users")
 @Slf4j
+
 public class UsersController {
 
 	@Autowired
@@ -28,14 +30,18 @@ public class UsersController {
 	
 	@PostMapping("/userdetails")
 	public ResponseEntity<ResponseStructure<User>> saveusers(@RequestBody User user) {
+
         log.info("register is hitting");
+
 		return userservice.saveuser(user);
 
 	}
 
 	@PostMapping("/login")
-	public ResponseEntity<ResponseStructure<User>> loginuser(@RequestBody User u) {
+	public ResponseEntity<ResponseStructure<?>> loginuser(@RequestBody User u) {
+
 		log.info("login is hitting");
+
 		String name = u.getEmail();
 		String password=u.getPassword();
 		return userservice.loginuser(name, password);

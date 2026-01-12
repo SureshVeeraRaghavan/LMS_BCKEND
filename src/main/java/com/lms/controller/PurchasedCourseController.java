@@ -32,9 +32,9 @@ public class PurchasedCourseController {
 	}
 	
 	 @GetMapping("/{userId}/getpurchasedcourses")
-	    public ResponseEntity<List<AddCourse>> getUserCourses(@PathVariable String userId) {
-	        List<AddCourse> courses = purchaseservice.getCoursesByUserId(userId);
-	        return ResponseEntity.ok(courses);
+	    public ResponseEntity<ResponseStructure<List<AddCourse>>> getUserCourses(@PathVariable String userId) {
+	        return  purchaseservice.getCoursesByUserI(userId);
+	        
 	    }
 
 }

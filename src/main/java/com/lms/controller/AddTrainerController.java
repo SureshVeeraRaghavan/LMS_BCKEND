@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -23,6 +24,7 @@ import com.lms.config.ResponseStructure;
 import com.lms.dto.AddTrainerDto;
 import com.lms.entity.AddTrainer;
 import com.lms.entity.Batch;
+import com.lms.entity.Courses;
 import com.lms.service.AddTrainerService;
 
 import jakarta.validation.Valid;
@@ -57,6 +59,11 @@ public class AddTrainerController {
 	public ResponseEntity<ResponseStructure<List<AddTrainer>>> getllalltrainer() {
 		return addtrainerservice.findallthetrainer();
 
+	}
+	
+	@PutMapping("/deactivate/{id}")
+	public ResponseEntity<ResponseStructure<List<AddTrainer>>> activatecourses(@PathVariable String id) {
+		return addtrainerservice.deactivethetrainer(id);
 	}
 
 }

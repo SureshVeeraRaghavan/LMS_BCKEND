@@ -2,7 +2,9 @@ package com.lms.entity;
 import java.time.Instant;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+
 import org.springframework.data.mongodb.core.mapping.Field;
+
 import org.springframework.data.annotation.CreatedDate;
 
 
@@ -12,8 +14,9 @@ public class User {
 
 	@Id
 	private String id;
+
 	@Field("user_id")
-	private long userid;
+   private long userid;
 	private String firstname;
 	private Role role;
 	private String lastname;
@@ -26,12 +29,8 @@ public class User {
 	public String getId() {
 		return id;
 	}
-	public long getUserid() {
-		return userid;
-	}
-	public void setUserid(long userid) {
-		this.userid = userid;
-	}
+
+	
 	public String getPhone() {
 		return phone;
 	}
@@ -44,6 +43,7 @@ public class User {
 	public void setCreatedDate(Instant createdDate) {
 		CreatedDate = createdDate;
 	}
+
 	public void setId(String id) {
 		this.id = id;
 	}
@@ -106,6 +106,16 @@ public class User {
 		this.email = email;
 		this.phone = phone;
 		this.status = status;
+	}
+
+
+	public long getUserid() {
+		return userid;
+	}
+
+
+	public void setUserid(long userid) {
+		this.userid = userid;
 	}
 
 

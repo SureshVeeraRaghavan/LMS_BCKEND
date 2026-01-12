@@ -27,9 +27,11 @@ public class SecurityConfig {
 						.requestMatchers("/question/**").permitAll()
 						.requestMatchers("/forgotpassword/**").permitAll()
 						.requestMatchers("/email/**").permitAll()
+
 						.requestMatchers("/addtrainer/**").permitAll()
 						.requestMatchers("/batch/**").permitAll()
 						.requestMatchers("/purchase/**").permitAll()
+
 						.requestMatchers("/addnewcourses/**").permitAll()
 						.requestMatchers("/certificate/**").permitAll()
 						.requestMatchers("/courses/**").permitAll()
