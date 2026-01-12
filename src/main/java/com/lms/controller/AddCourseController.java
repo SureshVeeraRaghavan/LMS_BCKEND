@@ -21,7 +21,7 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lms.config.ResponseStructure;
 import com.lms.entity.AddCourse;
-import com.lms.entity.Courses;
+
 import com.lms.service.AddCourseService;
 
 import io.jsonwebtoken.io.IOException;

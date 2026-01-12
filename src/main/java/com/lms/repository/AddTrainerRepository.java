@@ -18,5 +18,5 @@ public interface AddTrainerRepository  extends MongoRepository<AddTrainer,String
 
 	 public AddTrainer findBypersonalemailid(String email);
 	 
-	 AddTrainer findByTrainerid(String trainerid);
+	 Optional<AddTrainer> findByTrainerid(String trainerid);
 }

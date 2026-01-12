@@ -4,6 +4,10 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.repository.Update;
 import org.springframework.stereotype.Component;
 import com.lms.entity.AddTrainer;
 import com.lms.entity.SendOtp;
@@ -18,6 +22,9 @@ public class AddTrainerDao {
 
 	@Autowired
 	AddTrainerRepository trainerrepo;
+	
+	@Autowired
+	MongoOperations mongo;
 
 	public AddTrainer addnewtarineer(AddTrainer trainer) {
 		trainer.setStatus("A");
@@ -37,19 +44,7 @@ public class AddTrainerDao {
 
 	}
 	
-	public AddTrainer deactivethetrainer(String id) {
-		log.info( id +"trainer id");
-		  AddTrainer trainer = trainerrepo.findByTrainerid(id);
-		  System.out.println(trainer);
 
-		    if (trainer!=null) {
-		    	
-		       trainer.setStatus("D");
-		       return trainerrepo.save(trainer);
-		    }
-			return null;
-			
-		
-	}
+
 
 }
